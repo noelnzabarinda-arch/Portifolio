@@ -28,7 +28,7 @@ export const portfolio = {
 			image: '/images/projects/project-01.jpg',
 			technologies: ['React', 'JavaScript', 'UI Systems', 'Live Feedback'],
 			features: ['Real-time output for code experiments', 'Step-by-step practice flow', 'Responsive classroom-friendly layout'],
-			liveUrl: 'https://gusengaelysee01.netlify.app/',
+			liveUrl: 'https://gusengaelysee.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -39,7 +39,7 @@ export const portfolio = {
 			image: '/images/projects/project-02.jpg',
 			technologies: ['Circuit Logic', 'Animation', 'Data States', 'UX Flow'],
 			features: ['Adjustable values and real-time responses', 'Practical learning scenarios', 'Clean visual explanations'],
-			liveUrl: 'https://gusengaelysee01.netlify.app/',
+			liveUrl: 'https://gusengaelysee.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -50,7 +50,7 @@ export const portfolio = {
 			image: '/images/projects/project-03.jpg',
 			technologies: ['Interactive Design', 'Animation', 'Motion Systems', 'Education UX'],
 			features: ['Concept-first explanations', 'Hands-on experimental flow', 'Visual storytelling that holds attention'],
-			liveUrl: 'https://gusengaelysee01.netlify.app/',
+			liveUrl: 'https://gusengaelysee.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -61,7 +61,7 @@ export const portfolio = {
 			image: '/images/projects/project-04.jpg',
 			technologies: ['Content Design', 'Navigation UX', 'Frontend Architecture', 'Responsive Layout'],
 			features: ['Trade pathways and filters', 'Clear explanations for learners', 'Modern, approachable interface'],
-			liveUrl: 'https://gusengaelysee01.netlify.app/',
+			liveUrl: 'https://gusengaelysee.netlify.app/',
 			githubUrl: 'https://github.com/'
 		}
 	],

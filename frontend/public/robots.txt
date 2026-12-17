@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gusengaelysee01.netlify.app/sitemap.xml
+Sitemap: https://gusengaelysee.netlify.app/sitemap.xml
