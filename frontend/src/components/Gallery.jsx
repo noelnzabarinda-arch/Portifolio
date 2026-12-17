@@ -1,12 +1,24 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import ImageFrame from './ImageFrame.jsx'
-import { portfolio } from '../data/portfolio.js'
+import { Braces, Figma, GitBranch, Terminal } from 'lucide-react'
 
-function GalleryImage({ item, index, progress, reduceMotion }) {
+const tools = [
+	{ label: 'VS Code', detail: 'Frontend build', icon: Braces, shape: 'gallery-tall', code: 'editor.tsx' },
+	{ label: 'Figma', detail: 'Interface design', icon: Figma, shape: 'gallery-wide', code: 'wireframe.fig' },
+	{ label: 'Git', detail: 'Version control', icon: GitBranch, shape: 'gallery-square', code: 'main / feature' },
+]
+
+function GalleryTool({ tool, index, progress, reduceMotion }) {
 	const offsets = [[0, 18], [0, -22], [0, 14]]
-	const y = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : offsets[index] || [0, 12])
-	return <motion.figure className={`gallery-item ${item.shape}`} style={{ y }}><ImageFrame src={item.image} alt={item.label} /><figcaption><span>{item.label}</span><span>0{index + 1}</span></figcaption></motion.figure>
+	const y = useTransform(progress, [0, 1], reduceMotion ? [0, 0] : offsets[index])
+	const Icon = tool.icon
+	return (
+		<motion.article className={`gallery-tool ${tool.shape}`} style={{ y }} key={tool.label}>
+			<div className="tool-window-bar"><span /><span /><span /><small>{tool.code}</small></div>
+			<div className="tool-window-body"><Icon size={34} strokeWidth={1.35} aria-hidden="true" /><Terminal size={20} strokeWidth={1.35} aria-hidden="true" /></div>
+			<footer><div><strong>{tool.label}</strong><span>{tool.detail}</span></div><span>0{index + 1}</span></footer>
+		</motion.article>
+	)
 }
 
 export default function Gallery() {
@@ -15,9 +27,11 @@ export default function Gallery() {
 	const { scrollYProgress } = useScroll({ target: galleryRef, offset: ['start end', 'end start'] })
 	return (
 		<section className="gallery-section section-pad" ref={galleryRef}>
-			<div className="section-heading-row"><span className="mono-label">07 / OUTSIDE THE FRAME</span><span className="section-rule" /></div>
-			<div className="gallery-heading"><h2>COLLECTED<br /><span>FRAGMENTS.</span></h2><p>A small visual notebook. Replace these frames with images from your own process.</p></div>
-			<div className="gallery-grid">{portfolio.gallery.map((item, index) => <GalleryImage item={item} index={index} progress={scrollYProgress} reduceMotion={reduceMotion} key={item.image} />)}</div>
+			<div className="section-heading-row"><span className="mono-label">08 / OUTSIDE THE FRAME</span><span className="section-rule" /></div>
+			<div className="gallery-heading"><h2>COLLECTED<br /><span>FRAGMENTS.</span></h2><p>The tools behind the work, from early interface decisions to production-ready code.</p></div>
+			<div className="gallery-grid">
+				{tools.map((tool, index) => <GalleryTool key={tool.label} tool={tool} index={index} progress={scrollYProgress} reduceMotion={reduceMotion} />)}
+			</div>
 		</section>
 	)
 }

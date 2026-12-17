@@ -5,7 +5,7 @@ import { portfolio } from '../data/portfolio.js'
 export default function Skills() {
 	return (
 		<section className="skills-section section-pad" id="skills">
-			<div className="section-heading-row"><span className="mono-label">03 / THE TOOLKIT</span><span className="section-rule" /></div>
+			<div className="section-heading-row"><span className="mono-label">04 / THE TOOLKIT</span><span className="section-rule" /></div>
 			<div className="skills-heading"><TextReveal as="h2" className="section-title">TOOLS FOR<br /><span>THE WORK.</span></TextReveal><p>Good tools don't make the work. They make room for the work.</p></div>
 			<div className="skills-list">
 				{portfolio.skills.map((group, index) => (

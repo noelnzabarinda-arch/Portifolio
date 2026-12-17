@@ -25,10 +25,10 @@ export const portfolio = {
 			name: 'Code Runner',
 			category: 'Software Development',
 			description: 'A learning-ready coding playground built to help students explore logic, variables, loops, and output through immediate visual feedback.',
-			image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80',
+			image: '/images/projects/project-01.jpg',
 			technologies: ['React', 'JavaScript', 'UI Systems', 'Live Feedback'],
 			features: ['Real-time output for code experiments', 'Step-by-step practice flow', 'Responsive classroom-friendly layout'],
-			liveUrl: 'https://example.com',
+			liveUrl: 'https://gusengaelysee01.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -36,10 +36,10 @@ export const portfolio = {
 			name: 'Electronics Lab',
 			category: 'Practical Simulation',
 			description: 'An interactive electronics workspace for understanding voltage, resistance, and circuits through live calculations and guided experiments.',
-			image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+			image: '/images/projects/project-02.jpg',
 			technologies: ['Circuit Logic', 'Animation', 'Data States', 'UX Flow'],
 			features: ['Adjustable values and real-time responses', 'Practical learning scenarios', 'Clean visual explanations'],
-			liveUrl: 'https://example.com',
+			liveUrl: 'https://gusengaelysee01.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -47,10 +47,10 @@ export const portfolio = {
 			name: 'Science Studio',
 			category: 'STEM Education',
 			description: 'A spatial science learning interface that brings atoms, motion, and experiments together in one easy-to-navigate learning experience.',
-			image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80',
+			image: '/images/projects/project-03.jpg',
 			technologies: ['Interactive Design', 'Animation', 'Motion Systems', 'Education UX'],
 			features: ['Concept-first explanations', 'Hands-on experimental flow', 'Visual storytelling that holds attention'],
-			liveUrl: 'https://example.com',
+			liveUrl: 'https://gusengaelysee01.netlify.app/',
 			githubUrl: 'https://github.com/'
 		},
 		{
@@ -58,10 +58,10 @@ export const portfolio = {
 			name: 'Trade Explorer',
 			category: 'Learning Platform',
 			description: 'A structured learning hub for exploring technical trades, helping students understand career paths through interactive, beginner-friendly modules.',
-			image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+			image: '/images/projects/project-04.jpg',
 			technologies: ['Content Design', 'Navigation UX', 'Frontend Architecture', 'Responsive Layout'],
 			features: ['Trade pathways and filters', 'Clear explanations for learners', 'Modern, approachable interface'],
-			liveUrl: 'https://example.com',
+			liveUrl: 'https://gusengaelysee01.netlify.app/',
 			githubUrl: 'https://github.com/'
 		}
 	],

@@ -1,30 +1,42 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { motion, useScroll } from 'framer-motion'
-import About from './components/About.jsx'
-import Contact from './components/Contact.jsx'
-import Experience from './components/Experience.jsx'
 import Footer from './components/Footer.jsx'
-import Gallery from './components/Gallery.jsx'
 import Hero from './components/Hero.jsx'
 import Navbar from './components/Navbar.jsx'
 import Preloader from './components/Preloader.jsx'
-import Projects from './components/Projects.jsx'
-import Services from './components/Services.jsx'
-import Skills from './components/Skills.jsx'
 import SmoothScroll from './components/SmoothScroll.jsx'
 import TextReveal from './components/TextReveal.jsx'
 import { portfolio } from './data/portfolio.js'
 import './App.css'
 
+const About = lazy(() => import('./components/About.jsx'))
+const Contact = lazy(() => import('./components/Contact.jsx'))
+const Experience = lazy(() => import('./components/Experience.jsx'))
+const Gallery = lazy(() => import('./components/Gallery.jsx'))
+const Projects = lazy(() => import('./components/Projects.jsx'))
+const Process = lazy(() => import('./components/Process.jsx'))
+const Services = lazy(() => import('./components/Services.jsx'))
+const Skills = lazy(() => import('./components/Skills.jsx'))
+const RouteShowcase = lazy(() => import('./components/RouteShowcase.jsx'))
+
 function App() {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !sessionStorage.getItem('portfolio-loaded'))
   const { scrollYProgress } = useScroll()
-  const finishLoading = useCallback(() => setLoading(false), [])
+  const finishLoading = useCallback(() => {
+    sessionStorage.setItem('portfolio-loaded', '1')
+    setLoading(false)
+  }, [])
 
   useEffect(() => {
     document.body.classList.toggle('is-loading', loading)
     return () => document.body.classList.remove('is-loading')
   }, [loading])
+
+  useEffect(() => {
+    if (window.location.pathname !== '/') {
+      window.history.replaceState({}, '', '/')
+    }
+  }, [])
 
   return (
     <SmoothScroll>
@@ -43,13 +55,17 @@ function App() {
             <p>Thoughtful by default. Distinct by design. Made to last beyond the first impression.</p>
           </div>
         </section>
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Services />
-        <Gallery />
-        <Contact />
+        <Suspense fallback={null}>
+          <About />
+          <RouteShowcase route="about" onNavigate={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })} />
+          <Process />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Services />
+          <Gallery />
+          <Contact />
+        </Suspense>
       </main>
       <Footer />
       <span className="sr-only">Portfolio of {portfolio.name}, {portfolio.title}</span>

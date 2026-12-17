@@ -1,0 +1,17 @@
+{
+  "name": "Gusenga Elysee Portfolio",
+  "short_name": "Elysee",
+  "description": "Learning experience developer portfolio by Gusenga Elysee.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07191d",
+  "theme_color": "#07191d",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

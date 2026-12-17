@@ -47,8 +47,12 @@ export default function Projects() {
 
 	return (
 		<section className="projects-section" id="projects">
-			<div className="section-heading-row section-pad"><span className="mono-label">04 / SELECTED WORK</span><span className="section-rule" /></div>
-			<div className="projects-intro section-pad"><h2>MADE WITH<br /><span>INTENTION.</span></h2><p>A selection of work, experiments, and things built along the way.</p><span className="projects-count">{String(portfolio.projects.length).padStart(2, '0')} PROJECTS</span></div>
+			<div className="section-heading-row section-pad"><span className="mono-label">05 / SELECTED WORK</span><span className="section-rule" /></div>
+			<div className="projects-intro section-pad">
+				<h2>MADE WITH<br /><span>INTENTION.</span></h2>
+				<div className="projects-intro-side"><p>A selection of work, experiments, and things built along the way.</p><a href="https://gusengaelysee01.netlify.app/" target="_blank" rel="noreferrer">Visit live website <ArrowUpRight size={14} /></a></div>
+				<span className="projects-count">{String(portfolio.projects.length).padStart(2, '0')} PROJECTS</span>
+			</div>
 			<div className="projects-viewport" ref={viewportRef}><div className="projects-track" ref={trackRef}>{portfolio.projects.map((project) => <ProjectCard key={project.number} project={project} onOpen={setActiveProject} />)}</div><div className="projects-scroll-label"><ArrowDownLeft size={15} aria-hidden="true" /><span>SCROLL TO EXPLORE</span></div></div>
 			<AnimatePresence>
 				{activeProject && <motion.div className="project-modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) setActiveProject(null) }}>
